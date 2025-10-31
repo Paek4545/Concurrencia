@@ -8,6 +8,14 @@ public class Concurrencia {
 		r.start();
 		Pitiditos p = new Pitiditos();
 		p.start();
+		try {
+			 p.join();
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		System.out.println("Termino");
+		
 	}
 
 }

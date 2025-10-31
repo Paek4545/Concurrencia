@@ -1,19 +1,18 @@
 package es.upm.dit.aled.concurrencia;
 
 import java.awt.Toolkit;
+import java.util.Scanner;
 
 public class Pitiditos extends Thread{
 	
 	@Override
 	public void run() {
-		while (true) {
-			try {
-				sleep(666);
+		Scanner sc = new Scanner(System.in);
+while(true) {
+				String linea = sc.nextLine();
 				Toolkit.getDefaultToolkit().beep();
-			} catch (InterruptedException e) {
+			if (linea.equals("PARA"))
 				return;
-			}
-			
 		}
 	}
 }
